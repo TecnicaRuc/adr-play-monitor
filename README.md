@@ -1,6 +1,8 @@
 # ADR play monitor
 
-> **Replaced by [ADR monitor](https://github.com/TecnicaRuc/adr-monitor)** (December 2026), which does what this monitor and the ADR change monitor did, in one process. This repository is kept for reference; install `adr-monitor` instead.ADR 4 has no play history we can read (its own log, `Log.DB`, stays empty), but every time it
+> **Replaced by [ADR monitor](https://github.com/TecnicaRuc/adr-monitor)** (December 2026), which does what this monitor and the ADR change monitor did, in one process. This repository is kept for reference; install `adr-monitor` instead.
+
+ADR 4 has no play history we can read (its own log, `Log.DB`, stays empty), but every time it
 plays a jingle or a song it writes the time into that file's row, to the millisecond. ADR only
 keeps the *last* play of each file, so this monitor reads those tables every 15 seconds and
 appends every new play to a daily CSV. It only reads ADR's files; it never writes to them.
